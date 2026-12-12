@@ -8,7 +8,8 @@ const lightboxImage = document.querySelector('#lightbox-image');
 const galleryStore = new Map();
 const allProjects = [...projects, ...companyProjects];
 const escapeHTML = (value = '') => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-const externalLink = (label, url) => `<a href="${escapeHTML(url)}" target="_blank" rel="noreferrer">${escapeHTML(label)} <span aria-hidden="true">↗</span></a>`;
+const externalLink = (label, url, ariaLabel = label) => `<a href="${escapeHTML(url)}" aria-label="${escapeHTML(ariaLabel)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)} <span aria-hidden="true">↗</span></a>`;
+const projectActions = project => `<div class="project-card-actions">${project.live ? `<a class="project-link project-link-live" href="${escapeHTML(project.live)}" aria-label="${project.id === 'vice-reborn' ? 'Play' : 'Visit'} ${escapeHTML(project.title)} ${project.id === 'vice-reborn' ? 'live game' : 'live website'}" target="_blank" rel="noopener noreferrer">${project.id === 'vice-reborn' ? 'Play Game' : 'Live Website'} <span aria-hidden="true">↗</span></a>` : ''}${project.repo ? `<a class="project-link" href="${escapeHTML(project.repo)}" aria-label="View ${escapeHTML(project.title)} GitHub repository" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>` : ''}</div>`;
 const storeGallery = (id, images) => galleryStore.set(id, images);
 
 function ragGraphic(className = 'rag-card') {
@@ -23,6 +24,7 @@ function renderProjects(filter = 'all') {
         <span class="game-feature-image"><img src="${escapeHTML(project.image)}" alt="${escapeHTML(project.alt)}" loading="lazy" decoding="async" /><span class="project-status">${escapeHTML(project.status)}</span><span class="game-image-caption">SUNFALL BAY <i>·</i> ORIGINAL 3D BROWSER GAME</span></span>
         <span class="game-feature-copy"><span class="project-meta"><span>${escapeHTML(project.categoryLabel)}</span><span>04</span></span><span class="project-title">${escapeHTML(project.title)}</span><span class="project-subtitle">${escapeHTML(project.subtitle)}</span><span class="game-feature-summary">${escapeHTML(project.summary)}</span><span class="tech-tags">${project.stack.map(item => `<span>${escapeHTML(item)}</span>`).join('')}</span><span class="project-card-foot"><span>Explore the game and its systems</span><span aria-hidden="true">↗</span></span></span>
       </button>
+      ${projectActions(project)}
       ${renderGallery(project.gallery.slice(1), `card-${project.id}`, 'game-shot-strip')}
     </article>` : `
     <article class="project-card reveal ${index === 0 ? 'project-featured' : ''}" data-id="${escapeHTML(project.id)}">
@@ -36,6 +38,7 @@ function renderProjects(filter = 'all') {
         <span class="tech-tags">${project.stack.slice(0, 5).map(item => `<span>${escapeHTML(item)}</span>`).join('')}</span>
         <span class="project-card-foot"><span>Open case study</span><span aria-hidden="true">↗</span></span>
       </button>
+      ${projectActions(project)}
     </article>`).join('');
 
   projectGrid.querySelectorAll('.project-open').forEach(button => button.addEventListener('click', () => openProject(button.closest('.project-card').dataset.id)));
@@ -51,6 +54,7 @@ function renderExperienceProjects() {
         <span class="company-project-image"><img src="${escapeHTML(project.image)}" alt="${escapeHTML(project.alt)}" loading="lazy" decoding="async" /><span class="company-project-status ${project.status === 'Completed' ? 'is-complete' : ''}">${escapeHTML(project.status)}</span></span>
         <span class="company-project-copy"><span class="mini-label">${escapeHTML(project.categoryLabel)}</span><strong>${escapeHTML(project.title)}</strong><span>${escapeHTML(project.subtitle)}</span><span class="company-project-action">View work and screenshots <i>↗</i></span></span>
       </button>
+      ${projectActions(project)}
     </article>`).join('')}</div>`;
   mount.querySelectorAll('.company-project-open').forEach(button => button.addEventListener('click', () => openProject(button.dataset.id)));
   revealNew(mount);
@@ -70,7 +74,8 @@ function openProject(id) {
   const project = allProjects.find(item => item.id === id);
   if (!project) return;
   dialog.classList.toggle('game-case', Boolean(project.deepDive));
-  const links = project.links || [];
+  const links = (project.links || []).filter(link => link.url !== project.live);
+  if (project.live && !links.some(link => link.url === project.live)) links.unshift({ label: project.id === 'vice-reborn' ? 'Play live game' : 'Visit live website', url: project.live });
   const stack = project.stack.map(item => `<span>${escapeHTML(item)}</span>`).join('');
   const imageContent = project.gallery.length
     ? `<img class="dialog-image" src="${escapeHTML(project.image)}" alt="${escapeHTML(project.alt)}" />`
@@ -86,7 +91,7 @@ function openProject(id) {
     ${project.requirements ? `<p class="game-requirements">${escapeHTML(project.requirements)}</p>` : ''}
     <div class="dialog-stack"><span class="mini-label">TECHNOLOGY</span><div class="tech-tags">${stack}</div></div>
     ${renderGallery(project.gallery, `case-${project.id}`)}
-    <div class="dialog-links">${links.map(link => externalLink(link.label, link.url)).join('')}</div>`;
+    <div class="dialog-links">${links.map(link => externalLink(link.label, link.url, `${link.label} for ${project.title}`)).join('')}</div>`;
   dialog.showModal();
   dialog.querySelectorAll('[data-gallery]').forEach(button => button.addEventListener('click', () => openLightbox(button.dataset.gallery, Number(button.dataset.index))));
 }
@@ -136,7 +141,7 @@ function renderSkills() {
 function renderCertifications() {
   document.querySelector('#cert-list').innerHTML = certifications.map((cert, index) => {
     const asset = cert.image || cert.attachment;
-    const assetLink = asset ? `<a class="cert-link" href="${escapeHTML(asset)}" ${cert.attachment ? 'download' : 'target="_blank" rel="noreferrer"'} aria-label="${cert.attachment ? 'Download' : 'View'} ${escapeHTML(cert.name)} certificate">${cert.attachment ? 'PDF ↓' : 'View ↗'}</a>` : '';
+    const assetLink = asset ? `<a class="cert-link" href="${escapeHTML(asset)}" ${cert.attachment ? 'download' : 'target="_blank" rel="noopener noreferrer"'} aria-label="${cert.attachment ? 'Download' : 'View'} ${escapeHTML(cert.name)} certificate">${cert.attachment ? 'PDF ↓' : 'View ↗'}</a>` : '';
     return `<article class="cert-row"><span class="cert-number">0${index + 1}</span><div><h3>${escapeHTML(cert.name)}</h3><span>${escapeHTML(cert.issuer)} · ${escapeHTML(cert.date)}</span></div>${assetLink}</article>`;
   }).join('');
 }
@@ -202,7 +207,7 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
   themeIcon.textContent = theme === 'dark' ? '☼' : '◐';
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#10110f' : '#f7f7f3';
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#070910' : '#eff4fc';
 }
 let savedTheme;
 try { savedTheme = localStorage.getItem('ry-theme'); } catch { savedTheme = null; }
@@ -248,19 +253,115 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 const heroVisual = document.querySelector('.hero-visual');
-if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(pointer: fine)').matches;
+if (finePointer && !reducedMotion) {
   heroVisual.addEventListener('pointermove', event => {
     const bounds = heroVisual.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    heroVisual.style.setProperty('--parallax-x', `${x * 7}px`);
-    heroVisual.style.setProperty('--parallax-y', `${y * 7}px`);
+    heroVisual.style.setProperty('--parallax-x', `${x * 9}px`);
+    heroVisual.style.setProperty('--parallax-y', `${y * 9}px`);
+    heroVisual.style.setProperty('--sculpture-tilt-x', `${x * 7}deg`);
+    heroVisual.style.setProperty('--sculpture-tilt-y', `${-y * 7}deg`);
   });
   heroVisual.addEventListener('pointerleave', () => {
     heroVisual.style.setProperty('--parallax-x', '0px');
     heroVisual.style.setProperty('--parallax-y', '0px');
+    heroVisual.style.setProperty('--sculpture-tilt-x', '0deg');
+    heroVisual.style.setProperty('--sculpture-tilt-y', '0deg');
   });
 }
+
+function initAmbientField() {
+  const canvas = document.querySelector('.ambient-field');
+  const context = canvas?.getContext('2d', { alpha: true });
+  if (!canvas || !context || reducedMotion || !finePointer) return;
+  let width = 0, height = 0, frame = 0, lastPaint = 0, visible = true;
+  const particles = Array.from({ length: 32 }, () => ({ x: Math.random(), y: Math.random(), phase: Math.random() * Math.PI * 2, speed: .04 + Math.random() * .09, size: .45 + Math.random() * 1.3 }));
+  const resize = () => {
+    const bounds = canvas.getBoundingClientRect();
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.35);
+    width = bounds.width; height = bounds.height;
+    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  };
+  const paint = time => {
+    frame = 0;
+    if (!visible || document.hidden) return;
+    if (time - lastPaint < 42) { frame = requestAnimationFrame(paint); return; }
+    lastPaint = time;
+    context.clearRect(0, 0, width, height);
+    const points = particles.map(particle => {
+      const drift = Math.sin(time * .00012 + particle.phase) * 9;
+      const x = particle.x * width + drift;
+      const y = ((particle.y * height - time * particle.speed * .12) % height + height) % height;
+      const alpha = .2 + (Math.sin(time * .001 + particle.phase) + 1) * .22;
+      context.beginPath(); context.arc(x, y, particle.size, 0, Math.PI * 2);
+      context.fillStyle = `rgba(166,224,255,${alpha})`; context.fill();
+      return { x, y };
+    });
+    for (let i = 0; i < points.length; i++) for (let j = i + 1; j < points.length; j++) {
+      const dx = points[i].x - points[j].x, dy = points[i].y - points[j].y;
+      const distance = Math.hypot(dx, dy);
+      if (distance < 78) {
+        context.beginPath(); context.moveTo(points[i].x, points[i].y); context.lineTo(points[j].x, points[j].y);
+        context.strokeStyle = `rgba(116,175,255,${(1 - distance / 78) * .09})`; context.lineWidth = .6; context.stroke();
+      }
+    }
+    frame = requestAnimationFrame(paint);
+  };
+  const observer = new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    if (visible && !frame) frame = requestAnimationFrame(paint);
+  });
+  observer.observe(canvas);
+  resize(); window.addEventListener('resize', resize, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !frame) frame = requestAnimationFrame(paint); });
+  frame = requestAnimationFrame(paint);
+}
+
+function initPointerDetails() {
+  if (!finePointer || reducedMotion) return;
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor-orb'; cursor.setAttribute('aria-hidden', 'true'); document.body.append(cursor);
+  let cursorFrame = 0, pointerX = -20, pointerY = -20;
+  document.addEventListener('pointermove', event => {
+    pointerX = event.clientX; pointerY = event.clientY;
+    if (cursorFrame) return;
+    cursorFrame = requestAnimationFrame(() => {
+      cursor.style.left = `${pointerX}px`; cursor.style.top = `${pointerY}px`; cursorFrame = 0;
+    });
+  }, { passive: true });
+  document.addEventListener('pointerover', event => {
+    if (event.target.closest('a,button,[tabindex="0"]')) cursor.classList.add('is-active');
+  });
+  document.addEventListener('pointerout', event => {
+    if (event.target.closest('a,button,[tabindex="0"]')) cursor.classList.remove('is-active');
+  });
+  document.querySelectorAll('.project-card,.skill-group').forEach(card => {
+    card.addEventListener('pointermove', event => {
+      const bounds = card.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      card.style.setProperty('--pointer-x', `${x * 100}%`); card.style.setProperty('--pointer-y', `${y * 100}%`);
+      if (card.classList.contains('project-game')) return;
+      const tiltX = (0.5 - y) * 4, tiltY = (x - 0.5) * 4;
+      card.style.transform = `perspective(1100px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-2px)`;
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  });
+  document.querySelectorAll('.magnetic').forEach(button => {
+    button.addEventListener('pointermove', event => {
+      const bounds = button.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - .5;
+      const y = (event.clientY - bounds.top) / bounds.height - .5;
+      button.style.setProperty('--mag-x', `${x * 5}px`); button.style.setProperty('--mag-y', `${y * 4}px`);
+    });
+    button.addEventListener('pointerleave', () => { button.style.setProperty('--mag-x', '0px'); button.style.setProperty('--mag-y', '0px'); });
+  });
+}
+initAmbientField(); initPointerDetails();
 
 document.querySelector('#copy-email').addEventListener('click', async event => {
   const button = event.currentTarget;

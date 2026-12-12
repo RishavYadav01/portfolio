@@ -1,6 +1,6 @@
 ﻿# Rishav Yadav — Software Engineer Portfolio
 
-The static website is in `site/`. It uses semantic HTML, CSS and vanilla JavaScript, with no build step or third-party runtime dependencies. Project, experience, event, skill, timeline and certification content lives in `site/src/data.js`; the original design styles live in `site/styles.css`, with the portfolio redesign additions in `site/portfolio-v2.css`.
+The static website is in `site/`. It uses semantic HTML, CSS and vanilla JavaScript, with no build step or third-party runtime dependencies. Project, experience, event, skill, timeline and certification content lives in `site/src/data.js`; the visual system layers `site/portfolio-v3.css` over the original stylesheets. The holographic sculpture uses CSS 3D and remains available without WebGL.
 
 ## Run locally
 
@@ -12,11 +12,11 @@ py -m http.server 8000 --directory site
 
 Open `http://localhost:8000`. If the Python launcher is unavailable, use any static file server with `site/` as its document root. Opening `index.html` directly is not supported because the content modules use ES module imports.
 
-The site is currently served locally at `http://localhost:8000` in this workspace. After changing files, refresh the page; use Ctrl+Shift+R if the browser keeps an older cached view. To start your own local server, run the command above from the workspace root and leave that terminal open while viewing the site.
+After changing files, refresh the page; use Ctrl+Shift+R if the browser keeps an older cached view. Keep the server running while you preview the site.
 
 ## Deploy
 
-Deploy the contents of `site/` as a static site. For Vercel, set the project root to `site`, leave the build command empty, and use `.` as the output directory. For Netlify, choose `site/` as the publish directory. There is no build command or environment variable. It has not been deployed from this workspace.
+Deploy the contents of `site/` as a static site. For Vercel, set the project root to `site`, leave the build and install commands empty, and use `.` as the output directory. For Netlify, choose `site/` as the publish directory. There is no build command or environment variable. No deployment is performed from this workspace.
 
 ## Assets
 

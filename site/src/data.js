@@ -53,7 +53,7 @@ export const projects = [
   {
     id: 'vice-reborn', title: 'VICE REBORN', subtitle: 'An original 3D browser game set in Sunfall Bay', categories: ['games'],
     categoryLabel: 'Original 3D browser game', image: '/assets/projects/vice-reborn-city.png', alt: 'Stylized Sunfall Bay street in Vice Reborn with a car, palms and neon hotel',
-    repo: 'https://github.com/RishavYadav01/vice-reborn', status: 'Source on GitHub',
+    repo: 'https://github.com/RishavYadav01/vice-reborn', live: 'https://vice-reborn.vercel.app/', status: 'Live website',
     stack: ['TypeScript 5.9.3', 'Three.js 0.180.0', 'Rapier 3D 0.19.0', 'Vite 7.1.9'],
     gallery: [
       { src: '/assets/projects/vice-reborn-city.png', alt: 'Sunfall Bay street with a car, palm trees and illuminated hotel', caption: 'Sunfall Bay · city drive' },
@@ -98,7 +98,7 @@ export const companyProjects = [
   {
     id: 'aerospace', title: 'Aerospace PHP', subtitle: 'Company website · Codentix Tech project',
     categoryLabel: 'Codentix Tech · PHP', image: '/assets/projects/aerospace-home.jpg', alt: 'Aerospace company website homepage',
-    repo: 'https://github.com/fluxaraglobal/aerospace-PHP', status: 'Internship project', stack: ['PHP', 'HTML', 'CSS', 'JavaScript'],
+    repo: 'https://github.com/fluxaraglobal/aerospace-PHP', live: 'https://www.aerospace.co.in/', status: 'Internship project', stack: ['PHP', 'HTML', 'CSS', 'JavaScript'],
     gallery: [
       { src: '/assets/projects/aerospace-home.jpg', alt: 'Aerospace website homepage showing its industrial engineering focus', caption: 'Homepage' },
       { src: '/assets/projects/aerospace-services.jpg', alt: 'Aerospace website services page', caption: 'Services page' }
@@ -112,14 +112,14 @@ export const companyProjects = [
     links: [{ label: 'View repository', url: 'https://github.com/fluxaraglobal/aerospace-PHP' }]
   },
   {
-    id: 'nudasri', title: 'Nudasri Website', subtitle: 'Company website built from a Figma reference',
-    categoryLabel: 'Codentix Tech · Completed', image: '/assets/projects/nudasri-home.jpg', alt: 'Nudasri speech therapy website homepage',
-    repo: 'https://github.com/fluxaraglobal/nudasri-new', status: 'Completed', stack: ['PHP', 'HTML', 'CSS', 'JavaScript', 'Figma'],
+    id: 'nudasri', title: 'Nudisiri Speech Therapy', subtitle: 'Company website built from a Figma reference',
+    categoryLabel: 'Codentix Tech · Completed', image: '/assets/projects/nudasri-home.jpg', alt: 'Nudisiri speech therapy website homepage',
+    repo: 'https://github.com/fluxaraglobal/nudasri-new', live: 'https://nudisirispeechtherapy.com/', status: 'Completed', stack: ['PHP', 'HTML', 'CSS', 'JavaScript', 'Figma'],
     gallery: [
-      { src: '/assets/projects/nudasri-home.jpg', alt: 'Nudasri speech therapy website homepage', caption: 'Homepage' },
-      { src: '/assets/projects/nudasri-about.jpg', alt: 'Nudasri about and support information page', caption: 'About and support' },
-      { src: '/assets/projects/nudasri-services.jpg', alt: 'Nudasri personalized support services page', caption: 'Services' },
-      { src: '/assets/projects/nudasri-enquiry.jpg', alt: 'Nudasri enquiry form screen', caption: 'Enquiry form' }
+      { src: '/assets/projects/nudasri-home.jpg', alt: 'Nudisiri speech therapy website homepage', caption: 'Homepage' },
+      { src: '/assets/projects/nudasri-about.jpg', alt: 'Nudisiri about and support information page', caption: 'About and support' },
+      { src: '/assets/projects/nudasri-services.jpg', alt: 'Nudisiri personalized support services page', caption: 'Services' },
+      { src: '/assets/projects/nudasri-enquiry.jpg', alt: 'Nudisiri enquiry form screen', caption: 'Enquiry form' }
     ],
     summary: 'A company website assignment developed against a supplied Figma design and existing website reference.',
     problem: 'Translate a visual design reference into a completed company website implementation.',
@@ -127,12 +127,12 @@ export const companyProjects = [
     implementation: 'PHP, HTML, CSS and JavaScript. No additional page or architecture claims are made here.',
     challenge: 'Following the design reference and existing website while implementing the assigned work.',
     outcome: 'Project marked completed in the supplied brief.',
-    links: [{ label: 'View repository', url: 'https://github.com/fluxaraglobal/nudasri-new' }, { label: 'Figma reference', url: 'https://www.figma.com/design/hfFoYMxPmc2Ws07nh3UQIL/Untitled?node-id=0-1' }, { label: 'Existing website reference', url: 'https://nudisirispeechtherapy.com/' }]
+    links: [{ label: 'View repository', url: 'https://github.com/fluxaraglobal/nudasri-new' }, { label: 'Figma reference', url: 'https://www.figma.com/design/hfFoYMxPmc2Ws07nh3UQIL/Untitled?node-id=0-1' }]
   },
   {
     id: 'bigsigma', title: 'BigSigma Consulting', subtitle: 'Professional web improvements across 12 routes',
     categoryLabel: 'Codentix Tech · SEO', image: '/assets/projects/bigsigma-home.jpg', alt: 'BigSigma Consulting website homepage',
-    repo: 'https://github.com/fluxaraglobal/bigsigmaconsulting', status: 'Internship project', stack: ['PHP', 'HTML', 'CSS', 'JavaScript', 'SEO'],
+    repo: 'https://github.com/fluxaraglobal/bigsigmaconsulting', live: 'https://bigsigmaconsulting.com/', status: 'Internship project', stack: ['PHP', 'HTML', 'CSS', 'JavaScript', 'SEO'],
     gallery: [
       { src: '/assets/projects/bigsigma-home.jpg', alt: 'BigSigma Consulting IT and non-IT recruitment services homepage', caption: 'Homepage' },
       { src: '/assets/projects/bigsigma-about.jpg', alt: 'BigSigma Consulting company overview page', caption: 'About BigSigma' },
@@ -150,7 +150,7 @@ export const companyProjects = [
 
 export const stories = [
   {
-    id: 'innovate-a-thon', title: 'Innovate-A-Thon 3.0', place: 'BIT Mesra · Web3 and Blockchain', role: 'First hackathon · Finalist', team: 'Hack-e-Hindustan',
+    id: 'innovate-a-thon', title: 'Innovate-A-Thon 3.0', place: 'BIT Mesra · Web3 and Blockchain', role: 'Team Lead · Finalist', team: 'Hack-e-Hindustan',
     description: 'A first hackathon, a Web3 and Blockchain challenge, and a place in the finals. Hack-e-Hindustan came away ready to keep building and learning.',
     dateLabel: '29–31 August 2025 · finalist certificate', organizer: 'Entrepreneurship Development Cell, BIT Mesra', supporter: 'Coinbase Developer Platform',
     story: 'Our team reached the finals of Innovate-A-Thon 3.0, our very first hackathon: a Web3 and Blockchain-focused event organized by the Entrepreneurship Development Cell, BIT Mesra, with Coinbase Developer Platform as a supporting organization. Although we did not secure the winning position, the experience was incredibly valuable. We explored Web3 and Blockchain technologies, developed and refined ideas, worked together under pressure and presented our solution before experienced judges. The experience motivated us to keep building, learning and participating in future innovation challenges.',

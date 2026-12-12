@@ -188,5 +188,6 @@
 .game-capabilities-grid article{min-height:112px;padding:13px 15px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
 .game-capabilities-grid h4{font-size:11px;margin:0 0 7px;}
 .game-capabilities-grid p{font-size:9px;line-height:1.75;color:var(--muted);margin:0;}
+.project-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.project-link{display:inline-flex;min-height:32px;align-items:center;justify-content:center;gap:9px;padding:7px 10px;border:1px solid var(--line);border-radius:3px;color:var(--text);font-size:9px;font-weight:700;transition:background .2s,border-color .2s,color .2s}.project-link:hover{border-color:var(--accent);color:var(--accent)}.project-link-live{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.project-link-live:hover{background:#d7ffa0;color:var(--accent-ink)}.project-link span{font-size:12px}.company-project-card .project-card-actions{padding:0 10px 10px;margin-top:0}
 @media(max-width:820px){.game-capabilities-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:620px){.game-capabilities-grid{grid-template-columns:1fr;}.game-capabilities-grid article{min-height:0;padding:13px;}}
