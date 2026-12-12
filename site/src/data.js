@@ -191,8 +191,9 @@ export const skills = [
   { title: 'Backend engineering', icon: '02', description: 'APIs, authentication and persistence across my coursework and projects.', items: ['Spring Boot', 'Spring MVC', 'Spring Security', 'Spring Data JPA', 'Hibernate', 'REST APIs', 'JWT', 'OAuth2', 'FastAPI', 'PHP'] },
   { title: 'Frontend development', icon: '03', description: 'Interfaces and browser experiences built with component-based tools.', items: ['React', 'Angular', 'HTML5', 'CSS3', 'Tailwind CSS'] },
   { title: 'AI and machine learning', icon: '04', description: 'Applied AI techniques explored through personal projects.', items: ['RAG', 'FAISS', 'Semantic search', 'Sentence Transformers', 'Gemini API', 'LLM integration', 'Prompt engineering'] },
-  { title: 'Databases and tools', icon: '05', description: 'Data stores and development tools used to build, test and ship.', items: ['MySQL', 'Git', 'GitHub', 'Docker', 'Postman', 'Maven', 'Vercel', 'Railway'] },
-  { title: 'Computer science', icon: '06', description: 'Core concepts I keep applying and strengthening.', items: ['Data structures & algorithms', 'OOP', 'DBMS', 'Operating systems', 'Software engineering', 'Problem solving'] }
+  { title: 'Databases', icon: '05', description: 'Data stores used across projects and coursework.', items: ['MySQL'] },
+  { title: 'Developer tools', icon: '06', description: 'Tools I use to build, test, version and ship software.', items: ['Git', 'GitHub', 'Docker', 'Postman', 'Maven', 'Vercel', 'Railway'] },
+  { title: 'Computer science fundamentals', icon: '07', description: 'Core concepts I keep applying and strengthening.', items: ['Data structures & algorithms', 'OOP', 'DBMS', 'Operating systems', 'Software engineering', 'Problem solving'] }
 ];
 
 export const certifications = [

@@ -17,12 +17,14 @@ function ragGraphic(className = 'rag-card') {
 }
 
 function renderProjects(filter = 'all') {
-  const visible = projects.filter(project => filter === 'all' || project.categories.includes(filter));
+  const presentationOrder = { 'vice-reborn': 0, devpilot: 1, 'bright-sparks': 2, krishna: 3 };
+  const visible = projects.filter(project => filter === 'all' || project.categories.includes(filter))
+    .sort((first, second) => (presentationOrder[first.id] ?? 99) - (presentationOrder[second.id] ?? 99));
   projectGrid.innerHTML = visible.map((project, index) => project.id === 'vice-reborn' ? `
     <article class="project-card project-game reveal" data-id="${escapeHTML(project.id)}">
       <button class="project-open game-feature-open" aria-label="Open ${escapeHTML(project.title)} case study">
         <span class="game-feature-image"><img src="${escapeHTML(project.image)}" alt="${escapeHTML(project.alt)}" loading="lazy" decoding="async" /><span class="project-status">${escapeHTML(project.status)}</span><span class="game-image-caption">SUNFALL BAY <i>·</i> ORIGINAL 3D BROWSER GAME</span></span>
-        <span class="game-feature-copy"><span class="project-meta"><span>${escapeHTML(project.categoryLabel)}</span><span>04</span></span><span class="project-title">${escapeHTML(project.title)}</span><span class="project-subtitle">${escapeHTML(project.subtitle)}</span><span class="game-feature-summary">${escapeHTML(project.summary)}</span><span class="tech-tags">${project.stack.map(item => `<span>${escapeHTML(item)}</span>`).join('')}</span><span class="project-card-foot"><span>Explore the game and its systems</span><span aria-hidden="true">↗</span></span></span>
+        <span class="game-feature-copy"><span class="project-meta"><span>${escapeHTML(project.categoryLabel)}</span><span>01 / 04</span></span><span class="project-title">${escapeHTML(project.title)}</span><span class="project-subtitle">${escapeHTML(project.subtitle)}</span><span class="game-feature-summary">${escapeHTML(project.summary)}</span><span class="tech-tags">${project.stack.map(item => `<span>${escapeHTML(item)}</span>`).join('')}</span><span class="project-card-foot"><span>Explore the game and its systems</span><span aria-hidden="true">↗</span></span></span>
       </button>
       ${projectActions(project)}
       ${renderGallery(project.gallery.slice(1), `card-${project.id}`, 'game-shot-strip')}
@@ -33,7 +35,7 @@ function renderProjects(filter = 'all') {
           ${project.gallery.length ? `<img src="${escapeHTML(project.image)}" alt="${escapeHTML(project.alt)}" loading="lazy" decoding="async" />` : ragGraphic('project-rag-flow')}
           <span class="project-status">${escapeHTML(project.status)}</span><span class="project-arrow" aria-hidden="true">↗</span>
         </span>
-        <span class="project-meta"><span>${escapeHTML(project.categoryLabel)}</span><span>0${projects.indexOf(project) + 1}</span></span>
+        <span class="project-meta"><span>${escapeHTML(project.categoryLabel)}</span><span>0${visible.indexOf(project) + 1} / 04</span></span>
         <span class="project-title">${escapeHTML(project.title)}</span><span class="project-subtitle">${escapeHTML(project.subtitle)}</span>
         <span class="tech-tags">${project.stack.slice(0, 5).map(item => `<span>${escapeHTML(item)}</span>`).join('')}</span>
         <span class="project-card-foot"><span>Open case study</span><span aria-hidden="true">↗</span></span>
@@ -129,13 +131,36 @@ function renderJourney() {
 }
 
 function renderSkills() {
-  document.querySelector('#skills-grid').innerHTML = skills.map(group => `
-    <article class="skill-group reveal" tabindex="0" aria-label="${escapeHTML(group.title)}: ${escapeHTML(group.description)}">
-      <div class="skill-group-head"><span>${group.icon}</span><h3>${escapeHTML(group.title)}</h3></div>
-      <p class="skill-description">${escapeHTML(group.description)}</p>
-      <div class="skill-pills">${group.items.map(item => `<span>${escapeHTML(item)}</span>`).join('')}</div>
-    </article>`).join('');
-  revealNew(document.querySelector('#skills-grid'));
+  const mount = document.querySelector('#skills-grid');
+  mount.innerHTML = `<div class="skill-constellation" aria-label="Interactive technology constellation">${skills.map((group, index) => `
+    <article class="skill-group reveal${index === 0 ? ' is-selected' : ''}" data-skill-group="${index}">
+      <button class="skill-group-head" type="button" aria-expanded="${index === 0}" aria-controls="skill-list-${index}">
+        <span class="skill-index">${group.icon}</span><span class="skill-heading-copy"><span class="mini-label">TECH NODE ${group.icon}</span><strong>${escapeHTML(group.title)}</strong></span><span class="skill-toggle" aria-hidden="true">${index === 0 ? '−' : '+'}</span>
+      </button>
+      <div class="skill-group-content" id="skill-list-${index}"${index === 0 ? '' : ' hidden'}><p class="skill-description">${escapeHTML(group.description)}</p><div class="skill-pills">${group.items.map(item => `<span>${escapeHTML(item)}</span>`).join('')}</div></div>
+    </article>`).join('')}</div><div class="skill-constellation-note"><span class="constellation-pulse"></span><span>SELECT A NODE TO EXPLORE ITS TOOLSET</span></div>`;
+  mount.querySelectorAll('.skill-group-head').forEach(button => {
+    const group = button.closest('.skill-group');
+    button.addEventListener('click', () => {
+      const wasSelected = group.classList.contains('is-selected');
+      mount.querySelectorAll('.skill-group').forEach(item => {
+        item.classList.remove('is-selected');
+        item.querySelector('.skill-group-head').setAttribute('aria-expanded', 'false');
+        item.querySelector('.skill-group-content').hidden = true;
+        item.querySelector('.skill-toggle').textContent = '+';
+      });
+      if (!wasSelected) {
+        group.classList.add('is-selected'); button.setAttribute('aria-expanded', 'true');
+        group.querySelector('.skill-group-content').hidden = false;
+        group.querySelector('.skill-toggle').textContent = '−';
+      }
+    });
+    button.addEventListener('pointerenter', () => group.classList.add('is-hovered'));
+    button.addEventListener('pointerleave', () => group.classList.remove('is-hovered'));
+    button.addEventListener('focus', () => group.classList.add('is-hovered'));
+    button.addEventListener('blur', () => group.classList.remove('is-hovered'));
+  });
+  revealNew(mount);
 }
 
 function renderCertifications() {
@@ -195,10 +220,11 @@ menuToggle.addEventListener('click', () => {
   const open = menuToggle.getAttribute('aria-expanded') !== 'true';
   menuToggle.setAttribute('aria-expanded', String(open));
   menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  document.body.classList.toggle('nav-open', open);
   nav.classList.toggle('is-open', open);
 });
 nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('is-open'); menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.setAttribute('aria-label', 'Open navigation');
+  nav.classList.remove('is-open'); document.body.classList.remove('nav-open'); menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.setAttribute('aria-label', 'Open navigation');
 }));
 
 const themeToggle = document.querySelector('.theme-toggle');
@@ -235,7 +261,7 @@ document.addEventListener('keydown', event => {
   if (lightbox.open && event.key === 'ArrowRight') stepLightbox(1);
   if (lightbox.open && event.key === 'ArrowLeft') stepLightbox(-1);
   if (event.key === 'Escape') {
-    nav.classList.remove('is-open'); menuToggle.setAttribute('aria-expanded', 'false');
+    nav.classList.remove('is-open'); document.body.classList.remove('nav-open'); menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.setAttribute('aria-label', 'Open navigation');
     if (lightbox.open) lightbox.close();
     else if (dialog.open) dialog.close();
   }
@@ -255,6 +281,94 @@ window.addEventListener('scroll', () => {
 const heroVisual = document.querySelector('.hero-visual');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+function initDigitalWorld() {
+  const canvas = document.querySelector('.hero-world-canvas');
+  const gl = canvas?.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'low-power' }) || canvas?.getContext('experimental-webgl');
+  if (!canvas || !gl) { heroVisual.classList.add('webgl-fallback'); return; }
+  const vertexSource = 'attribute vec2 position; varying vec2 vUv; void main(){ vUv=position*.5+.5; gl_Position=vec4(position,0.,1.); }';
+  const fragmentSource = `
+    precision highp float;
+    varying vec2 vUv;
+    uniform vec2 uResolution;
+    uniform vec2 uPointer;
+    uniform float uTime;
+    uniform float uScroll;
+    float sphere(vec3 p,float r){return length(p)-r;}
+    float torus(vec3 p,vec2 t){return length(vec2(length(p.xz)-t.x,p.y))-t.y;}
+    mat2 rotate2(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+    float scene(vec3 p){
+      p.xz*=rotate2(uTime*.13+uPointer.x*.2+uScroll*.035);
+      p.xy*=rotate2(sin(uTime*.1)*.06-uPointer.y*.15);
+      float core=sphere(p,.57);
+      vec3 r1=p; r1.xy*=rotate2(1.08+uPointer.y*.09);
+      vec3 r2=p; r2.yz*=rotate2(1.13+uPointer.x*.08);
+      vec3 r3=p; r3.xz*=rotate2(.78-uTime*.04);
+      float rings=min(torus(r1,vec2(.83,.012)),min(torus(r2,vec2(.91,.009)),torus(r3,vec2(.72,.008))));
+      return min(core,rings);
+    }
+    vec3 normalAt(vec3 p){vec2 e=vec2(.0015,0.);return normalize(vec3(scene(p+e.xyy)-scene(p-e.xyy),scene(p+e.yxy)-scene(p-e.yxy),scene(p+e.yyx)-scene(p-e.yyx)));}
+    void main(){
+      vec2 uv=(vUv-.5)*2.; uv.x*=uResolution.x/uResolution.y;
+      vec3 ro=vec3(0.,0.,3.15); vec3 rd=normalize(vec3(uv,-1.75));
+      float t=0.; float d=0.; bool hit=false; vec3 pos;
+      for(int i=0;i<72;i++){pos=ro+rd*t;d=scene(pos);if(d<.0018){hit=true;break;}t+=d*.78;if(t>5.)break;}
+      if(!hit){gl_FragColor=vec4(0.);return;}
+      vec3 n=normalAt(pos); vec3 view=normalize(ro-pos);
+      vec3 light1=normalize(vec3(-.7,.9,1.)); vec3 light2=normalize(vec3(.8,-.45,.65));
+      float diff=max(dot(n,light1),0.)*.6+max(dot(n,light2),0.)*.22;
+      float fresnel=pow(1.-max(dot(n,view),0.),3.2);
+      float bands=.5+.5*sin(pos.y*5.+pos.x*3.+uTime*.3);
+      vec3 chrome=mix(vec3(.28,.76,.93),vec3(.68,.47,1.),bands*.53+.2);
+      vec3 color=chrome*(.19+diff)+vec3(.55,.86,1.)*pow(max(dot(reflect(-light1,n),view),0.),42.)*.95;
+      color+=vec3(.28,.55,1.)*pow(max(dot(reflect(-light2,n),view),0.),24.)*.55;
+      color+=mix(vec3(.12,.72,.94),vec3(.64,.3,.91),bands)*fresnel*.88;
+      float alpha=clamp(.44+diff*.45+fresnel*.48,0.,.94);
+      gl_FragColor=vec4(color,alpha);
+    }`;
+  const compile = (type, source) => {
+    const shader = gl.createShader(type); gl.shaderSource(shader, source); gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) { gl.deleteShader(shader); return null; }
+    return shader;
+  };
+  const vertex = compile(gl.VERTEX_SHADER, vertexSource), fragment = compile(gl.FRAGMENT_SHADER, fragmentSource);
+  if (!vertex || !fragment) { heroVisual.classList.add('webgl-fallback'); return; }
+  const program = gl.createProgram(); gl.attachShader(program, vertex); gl.attachShader(program, fragment); gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { heroVisual.classList.add('webgl-fallback'); return; }
+  gl.useProgram(program);
+  const buffer = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  const position = gl.getAttribLocation(program, 'position'); gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+  const resolution = gl.getUniformLocation(program, 'uResolution'), pointer = gl.getUniformLocation(program, 'uPointer'), time = gl.getUniformLocation(program, 'uTime'), scroll = gl.getUniformLocation(program, 'uScroll');
+  let width = 0, height = 0, pointerX = 0, pointerY = 0, scrollY = 0, frame = 0, lastDraw = 0, visible = true;
+  const resize = () => {
+    const bounds = canvas.getBoundingClientRect(), ratio = Math.min(window.devicePixelRatio || 1, 1.1);
+    width = Math.max(1, Math.round(bounds.width * ratio)); height = Math.max(1, Math.round(bounds.height * ratio));
+    canvas.width = width; canvas.height = height; gl.viewport(0, 0, width, height); gl.uniform2f(resolution, width, height);
+  };
+  const draw = now => {
+    frame = 0;
+    if (!visible || document.hidden) return;
+    if (!reducedMotion && now - lastDraw < 40) { frame = requestAnimationFrame(draw); return; }
+    lastDraw = now; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(pointer, pointerX, pointerY); gl.uniform1f(time, reducedMotion ? 0 : now * .001); gl.uniform1f(scroll, reducedMotion ? 0 : scrollY);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (!reducedMotion) frame = requestAnimationFrame(draw);
+  };
+  heroVisual.classList.add('webgl-ready');
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    if (visible && !frame) frame = requestAnimationFrame(draw);
+  }, { threshold: .01 }) : null;
+  observer?.observe(canvas);
+  if (finePointer && !reducedMotion) heroVisual.addEventListener('pointermove', event => {
+    const bounds = heroVisual.getBoundingClientRect(); pointerX = ((event.clientX - bounds.left) / bounds.width - .5) * 2; pointerY = ((event.clientY - bounds.top) / bounds.height - .5) * 2;
+  }, { passive: true });
+  window.addEventListener('scroll', () => { scrollY = Math.min(1, Math.max(0, window.scrollY / Math.max(1, heroVisual.offsetHeight))); }, { passive: true });
+  window.addEventListener('resize', resize, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !frame) frame = requestAnimationFrame(draw); });
+  canvas.addEventListener('webglcontextlost', () => heroVisual.classList.add('webgl-fallback'));
+  resize(); frame = requestAnimationFrame(draw);
+}
 if (finePointer && !reducedMotion) {
   heroVisual.addEventListener('pointermove', event => {
     const bounds = heroVisual.getBoundingClientRect();
@@ -361,7 +475,7 @@ function initPointerDetails() {
     button.addEventListener('pointerleave', () => { button.style.setProperty('--mag-x', '0px'); button.style.setProperty('--mag-y', '0px'); });
   });
 }
-initAmbientField(); initPointerDetails();
+initDigitalWorld(); initAmbientField(); initPointerDetails();
 
 document.querySelector('#copy-email').addEventListener('click', async event => {
   const button = event.currentTarget;

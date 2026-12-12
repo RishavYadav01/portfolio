@@ -1,6 +1,6 @@
 ﻿# Rishav Yadav — Software Engineer Portfolio
 
-The static website is in `site/`. It uses semantic HTML, CSS and vanilla JavaScript, with no build step or third-party runtime dependencies. Project, experience, event, skill, timeline and certification content lives in `site/src/data.js`; the visual system layers `site/portfolio-v3.css` over the original stylesheets. The holographic sculpture uses CSS 3D and remains available without WebGL.
+The static website is in `site/`. It uses semantic HTML, CSS and vanilla JavaScript, with no build step or third-party runtime dependencies. Project, experience, event, skill, timeline and certification content lives in `site/src/data.js`; `site/portfolio-v4.css` adds the immersive visual system. The hero sculpture uses a small custom WebGL shader with a CSS 3D fallback when WebGL is unavailable.
 
 ## Run locally
 
