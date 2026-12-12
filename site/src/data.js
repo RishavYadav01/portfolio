@@ -61,13 +61,13 @@ export const projects = [
       { src: '/assets/projects/vice-reborn-controls.png', alt: 'Vice Reborn controls screen for movement, driving, interaction and map controls', caption: 'Keyboard and mouse controls' },
       { src: '/assets/projects/vice-reborn-menu.png', alt: 'Vice Reborn start menu over the procedural Sunfall Bay environment', caption: 'Start menu and world preview' }
     ],
-    summary: 'Vice Reborn is an original, runnable single-player 3D browser game set in Sunfall Bay. It features an eight-chapter story, two switchable protagonists, a driveable open-world environment, vehicle physics, missions, AI-driven pedestrians and police pursuits, contracts, upgrades and persistent local game saves.',
+    summary: 'Vice Reborn is an original, runnable single-player 3D browser game set in Sunfall Bay. It features an eight-chapter story, two switchable protagonists, a drivable open-world environment, vehicle physics, missions, AI-driven pedestrians and police pursuits, contracts, upgrades and persistent local game saves.',
     problem: 'Build a playable browser game with connected world, character, driving, campaign and progression systems while keeping the scope achievable for a solo project.',
     solution: 'Created Sunfall Bay as a procedural stylized city and connected exploration, vehicles, eight ordered chapters, repeatable contracts, a phone and map UI, progression, and saving into one game loop.',
     implementation: 'TypeScript coordinates a Three.js WebGL 2 renderer and Rapier 3D physics world; Vite 7 builds the project. The source is divided into core input and save helpers, procedural world generation, actors and traffic, mission state, synthesized audio, and UI. A fixed 60 Hz physics step runs separately from rendering; pooling, instancing, geometry batching, distance activation and three quality levels help manage scene cost.',
     challenge: 'Keeping city generation, character and vehicle physics, campaign state, browser UI and local saves in sync. The source uses a fixed physics step, interpolated rendering, validated versioned saves and explicit mission objective states.',
-    outcome: 'The repository includes TypeScript source, build and test scripts, and README launch instructions. Its verification record reports seven Node regression tests and thirteen Microsoft Edge integration checks; these include test-harness-assisted campaign progression and do not claim a full manual playthrough. No deployed public gameplay demo is linked.',
-    limitations: 'This is a compact procedural single-player game with stylized graphics and simplified simulation, not an AAA game. It has no multiplayer, mobile support, voice acting, motion capture or full wheel and suspension simulation; pedestrian behavior is basic and can bunch up. It requires WebGL 2 and is designed for keyboard and mouse. No public hosted gameplay demo is available.',
+    outcome: 'The repository includes TypeScript source, build and test scripts, and README launch instructions. Its verification record reports seven Node regression tests and thirteen Microsoft Edge integration checks; these include test-harness-assisted campaign progression and do not claim a full manual playthrough. A playable deployment is linked above.',
+    limitations: 'This is a compact procedural single-player game with stylized graphics and simplified simulation, not an AAA game. It has no multiplayer, mobile support, voice acting, motion capture or full wheel and suspension simulation; pedestrian behavior is basic and can bunch up. It requires WebGL 2 and is designed for keyboard and mouse.',
     requirements: 'RUN LOCALLY · Node.js 24+ · WebGL 2 · keyboard and mouse · Follow the game repository README; portfolio server instructions are separate.',
     featureGroups: [
       ['Campaign and characters', 'Eight story chapters; switch between Maya Torres and Eli Mercer, each with independent character state.'],
@@ -96,7 +96,7 @@ export const projects = [
 
 export const companyProjects = [
   {
-    id: 'aerospace', title: 'Aerospace PHP', subtitle: 'Company website · Codentix Tech project',
+    id: 'aerospace', title: 'Aerospace', subtitle: 'Company website · Codentix Tech project',
     categoryLabel: 'Codentix Tech · PHP', image: '/assets/projects/aerospace-home.jpg', alt: 'Aerospace company website homepage',
     repo: 'https://github.com/fluxaraglobal/aerospace-PHP', live: 'https://www.aerospace.co.in/', status: 'Internship project', stack: ['PHP', 'HTML', 'CSS', 'JavaScript'],
     gallery: [
@@ -152,10 +152,10 @@ export const stories = [
   {
     id: 'innovate-a-thon', title: 'Innovate-A-Thon 3.0', place: 'BIT Mesra · Web3 and Blockchain', role: 'Team Lead · Finalist', team: 'Hack-e-Hindustan',
     description: 'A first hackathon, a Web3 and Blockchain challenge, and a place in the finals. Hack-e-Hindustan came away ready to keep building and learning.',
-    dateLabel: '29–31 August 2025 · finalist certificate', organizer: 'Entrepreneurship Development Cell, BIT Mesra', supporter: 'Coinbase Developer Platform',
+    dateLabel: '29–31 August 2025', organizer: 'Entrepreneurship Development Cell, BIT Mesra', supporter: 'Coinbase Developer Platform (x402)',
     story: 'Our team reached the finals of Innovate-A-Thon 3.0, our very first hackathon: a Web3 and Blockchain-focused event organized by the Entrepreneurship Development Cell, BIT Mesra, with Coinbase Developer Platform as a supporting organization. Although we did not secure the winning position, the experience was incredibly valuable. We explored Web3 and Blockchain technologies, developed and refined ideas, worked together under pressure and presented our solution before experienced judges. The experience motivated us to keep building, learning and participating in future innovation challenges.',
     lessons: ['Shape an idea into a clear, presentable solution under a deadline.', 'Share decisions and work across a team when time is limited.', 'Present technical thinking to judges and learn from the process.'],
-    partnerLinks: [{ label: 'Organizer · EDC BIT Mesra', url: 'https://www.linkedin.com/company/edcbitmesra/' }, { label: 'Supporting organization · Coinbase Developer Platform', url: 'https://www.linkedin.com/company/coinbasedeveloperplatform/' }, { label: 'GitHub reference', url: 'https://github.com/RishavYadav01/vice-reborn' }],
+    partnerLinks: [{ label: 'Organizer · EDC BIT Mesra', url: 'https://www.linkedin.com/company/edcbitmesra/' }, { label: 'Supporting organization · Coinbase Developer Platform', url: 'https://www.linkedin.com/company/coinbasedeveloperplatform/' }],
     photos: [
       { src: '/assets/events/bit-mesra/wall-of-fame.jpg', alt: 'Laptops on a table in the Innovate-A-Thon 3.0 event hall, with event signage in the background', caption: 'The Innovate-A-Thon floor' },
       { src: '/assets/events/bit-mesra/hackathon-floor.jpg', alt: 'A participant coding at a table beneath Innovate-A-Thon 3.0 event banners', caption: 'Working on the hackathon floor' },
@@ -166,7 +166,7 @@ export const stories = [
   {
     id: 'amity-events', title: 'Amity University Events', place: 'Amity University Jharkhand', role: 'Tech Coordinator', team: 'Technical setup · Live troubleshooting',
     description: 'Being involved in university events gave me practical experience in coordination, teamwork and live technical responsibility. I worked with audiovisual equipment, presentations and sound systems while helping troubleshoot events supporting 500+ attendees.',
-    dateLabel: 'Event names and dates are not specified for every photograph',
+    dateLabel: '',
     photos: [
       { src: '/assets/events/amity/robotics-demo.jpg', alt: 'Amity University event attendees gathered around a small robotics demonstration', caption: 'Robotics demonstration' },
       { src: '/assets/events/amity/vr-demo.jpg', alt: 'Amity University event group gathered around a virtual reality headset demonstration', caption: 'Virtual reality demonstration' },
@@ -179,7 +179,7 @@ export const journey = [
   { date: 'AUG 2023', title: 'Started B.Tech in Computer Science', detail: 'Joined Amity University Jharkhand. Expected graduation: August 2027.' },
   { date: 'JUN 2025', title: 'Angular Web Developer certification', detail: 'Infosys Springboard certificate dated June 1, 2025.' },
   { date: 'AUG 2025', title: 'Started Infosys Springboard Virtual Internship 6.0', detail: 'Full-Stack Development virtual internship.' },
-  { date: 'AUG 2025', title: 'Innovate-A-Thon 3.0 finalist', detail: 'Reached the finals with Hack-e-Hindustan at BIT Mesra. The supplied finalist certificate dates the event to August 29–31, 2025.' },
+  { date: 'AUG 2025', title: 'Innovate-A-Thon 3.0 finalist', detail: 'Reached the finals with Hack-e-Hindustan at BIT Mesra during the August 29–31, 2025 event.' },
   { date: 'OCT 2025', title: 'Completed Infosys Springboard internship', detail: 'Built an Angular Kanban task management application.' },
   { date: '2026', title: 'Built applied AI projects', detail: 'Worked on DevPilot and explored retrieval-augmented generation with Ask Krishna AI.' },
   { date: '28 OCT 2026', title: 'Started Codentix Tech LLP internship', detail: 'Full Stack Web Developer Intern (PHP), working on professional website projects.' },

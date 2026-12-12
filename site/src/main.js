@@ -9,7 +9,7 @@ const galleryStore = new Map();
 const allProjects = [...projects, ...companyProjects];
 const escapeHTML = (value = '') => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const externalLink = (label, url, ariaLabel = label) => `<a href="${escapeHTML(url)}" aria-label="${escapeHTML(ariaLabel)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)} <span aria-hidden="true">↗</span></a>`;
-const projectActions = project => `<div class="project-card-actions">${project.live ? `<a class="project-link project-link-live" href="${escapeHTML(project.live)}" aria-label="${project.id === 'vice-reborn' ? 'Play' : 'Visit'} ${escapeHTML(project.title)} ${project.id === 'vice-reborn' ? 'live game' : 'live website'}" target="_blank" rel="noopener noreferrer">${project.id === 'vice-reborn' ? 'Play Game' : 'Live Website'} <span aria-hidden="true">↗</span></a>` : ''}${project.repo ? `<a class="project-link" href="${escapeHTML(project.repo)}" aria-label="View ${escapeHTML(project.title)} GitHub repository" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>` : ''}</div>`;
+const projectActions = project => `<div class="project-card-actions">${project.live ? `<a class="project-link project-link-live" href="${escapeHTML(project.live)}" aria-label="${project.id === 'vice-reborn' ? 'Play' : 'Visit'} ${escapeHTML(project.title)} ${project.id === 'vice-reborn' ? 'live game' : 'live website'}" target="_blank" rel="noopener noreferrer">Live Website <span aria-hidden="true">↗</span></a>` : ''}${project.repo ? `<a class="project-link" href="${escapeHTML(project.repo)}" aria-label="View ${escapeHTML(project.title)} GitHub repository" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>` : ''}</div>`;
 const storeGallery = (id, images) => galleryStore.set(id, images);
 
 function ragGraphic(className = 'rag-card') {
@@ -50,7 +50,7 @@ function renderProjects(filter = 'all') {
 
 function renderExperienceProjects() {
   const mount = document.querySelector('#experience-projects');
-  mount.innerHTML = `<span class="company-work-label">SELECTED COMPANY PROJECTS <span>·</span> CODEntix TECH LLP</span><div class="company-project-grid">${companyProjects.map(project => `
+  mount.innerHTML = `<span class="company-work-label">SELECTED COMPANY PROJECTS <span>·</span> Codentix Tech LLP</span><div class="company-project-grid">${companyProjects.map(project => `
     <article class="company-project-card">
       <button class="company-project-open" type="button" data-id="${escapeHTML(project.id)}" aria-label="Open ${escapeHTML(project.title)} project details">
         <span class="company-project-image"><img src="${escapeHTML(project.image)}" alt="${escapeHTML(project.alt)}" loading="lazy" decoding="async" /><span class="company-project-status ${project.status === 'Completed' ? 'is-complete' : ''}">${escapeHTML(project.status)}</span></span>
@@ -110,12 +110,12 @@ function renderStories() {
       </button>`).join('') : renderGallery(story.photos, galleryId, 'story-gallery');
     const eventStory = story.story ? `
       <button class="story-featured-photo" type="button" data-gallery="${escapeHTML(galleryId)}" data-index="0" aria-label="Open featured photograph: ${escapeHTML(featured.caption)}"><img src="${escapeHTML(featured.src)}" alt="${escapeHTML(featured.alt)}" loading="lazy" decoding="async" /><span class="finalist-stamp">FINALIST</span><span class="featured-photo-label">${escapeHTML(featured.caption)} <i>↗</i></span></button>
-      <div class="story-editorial"><div class="story-editorial-copy"><span class="mini-label">THE EXPERIENCE</span><h4>Our first hackathon.<br />A place in the finals.</h4><p>${escapeHTML(story.story)}</p><div class="story-meta"><span>ORGANIZER</span><strong>${escapeHTML(story.organizer)}</strong></div><div class="story-meta"><span>SUPPORT</span><strong>${escapeHTML(story.supporter)}</strong></div><div class="story-partner-links">${story.partnerLinks.map(link => externalLink(link.label, link.url)).join('')}</div></div><div class="story-editorial-aside"><div class="story-gallery">${storyGallery}</div><div class="story-lessons"><span class="mini-label">WHAT I TOOK FROM IT</span><ul>${story.lessons.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul></div><p class="ecosystem-note"><strong>Ecosystem context</strong> · Coinbase’s broader developer ecosystem includes x402, a payment protocol. This is ecosystem context only; our project is not represented as an x402 implementation. <a href="https://www.coinbase.com/developer-platform/discover/launches/x402" target="_blank" rel="noreferrer">About x402 ↗</a></p></div></div>` : storyGallery;
+      <div class="story-editorial"><div class="story-editorial-copy"><span class="mini-label">THE EXPERIENCE</span><h4>Our first hackathon.<br />A place in the finals.</h4><p>${escapeHTML(story.story)}</p><div class="story-meta"><span>ORGANIZER</span><strong>${escapeHTML(story.organizer)}</strong></div><div class="story-meta"><span>SUPPORT</span><strong>${escapeHTML(story.supporter)}</strong></div><div class="story-partner-links">${story.partnerLinks.map(link => externalLink(link.label, link.url)).join('')}</div></div><div class="story-editorial-aside"><div class="story-gallery">${storyGallery}</div><div class="story-lessons"><span class="mini-label">WHAT I TOOK FROM IT</span><ul>${story.lessons.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul></div></div></div>` : storyGallery;
     return `
     <article class="story-card story-${index + 1} reveal">
       <div class="story-copy"><span class="story-number">0${index + 1} <i>/</i> 02</span><span class="story-role">${escapeHTML(story.role)}</span>
         <h3>${escapeHTML(story.title)}</h3><p class="story-place">${escapeHTML(story.place)}</p><p class="story-description">${escapeHTML(story.description)}</p>
-        <div class="story-meta"><span>TEAM</span><strong>${escapeHTML(story.team)}</strong></div><div class="story-meta"><span>WHEN</span><strong>${escapeHTML(story.dateLabel)}</strong></div>
+        <div class="story-meta"><span>TEAM</span><strong>${escapeHTML(story.team)}</strong></div>${story.dateLabel ? `<div class="story-meta"><span>WHEN</span><strong>${escapeHTML(story.dateLabel)}</strong></div>` : ''}
       </div>
       ${eventStory}
     </article>`;
@@ -278,204 +278,7 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 
-const heroVisual = document.querySelector('.hero-visual');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = window.matchMedia('(pointer: fine)').matches;
 
-function initDigitalWorld() {
-  const canvas = document.querySelector('.hero-world-canvas');
-  const gl = canvas?.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'low-power' }) || canvas?.getContext('experimental-webgl');
-  if (!canvas || !gl) { heroVisual.classList.add('webgl-fallback'); return; }
-  const vertexSource = 'attribute vec2 position; varying vec2 vUv; void main(){ vUv=position*.5+.5; gl_Position=vec4(position,0.,1.); }';
-  const fragmentSource = `
-    precision highp float;
-    varying vec2 vUv;
-    uniform vec2 uResolution;
-    uniform vec2 uPointer;
-    uniform float uTime;
-    uniform float uScroll;
-    float sphere(vec3 p,float r){return length(p)-r;}
-    float torus(vec3 p,vec2 t){return length(vec2(length(p.xz)-t.x,p.y))-t.y;}
-    mat2 rotate2(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
-    float scene(vec3 p){
-      p.xz*=rotate2(uTime*.13+uPointer.x*.2+uScroll*.035);
-      p.xy*=rotate2(sin(uTime*.1)*.06-uPointer.y*.15);
-      float core=sphere(p,.57);
-      vec3 r1=p; r1.xy*=rotate2(1.08+uPointer.y*.09);
-      vec3 r2=p; r2.yz*=rotate2(1.13+uPointer.x*.08);
-      vec3 r3=p; r3.xz*=rotate2(.78-uTime*.04);
-      float rings=min(torus(r1,vec2(.83,.012)),min(torus(r2,vec2(.91,.009)),torus(r3,vec2(.72,.008))));
-      return min(core,rings);
-    }
-    vec3 normalAt(vec3 p){vec2 e=vec2(.0015,0.);return normalize(vec3(scene(p+e.xyy)-scene(p-e.xyy),scene(p+e.yxy)-scene(p-e.yxy),scene(p+e.yyx)-scene(p-e.yyx)));}
-    void main(){
-      vec2 uv=(vUv-.5)*2.; uv.x*=uResolution.x/uResolution.y;
-      vec3 ro=vec3(0.,0.,3.15); vec3 rd=normalize(vec3(uv,-1.75));
-      float t=0.; float d=0.; bool hit=false; vec3 pos;
-      for(int i=0;i<72;i++){pos=ro+rd*t;d=scene(pos);if(d<.0018){hit=true;break;}t+=d*.78;if(t>5.)break;}
-      if(!hit){gl_FragColor=vec4(0.);return;}
-      vec3 n=normalAt(pos); vec3 view=normalize(ro-pos);
-      vec3 light1=normalize(vec3(-.7,.9,1.)); vec3 light2=normalize(vec3(.8,-.45,.65));
-      float diff=max(dot(n,light1),0.)*.6+max(dot(n,light2),0.)*.22;
-      float fresnel=pow(1.-max(dot(n,view),0.),3.2);
-      float bands=.5+.5*sin(pos.y*5.+pos.x*3.+uTime*.3);
-      vec3 chrome=mix(vec3(.28,.76,.93),vec3(.68,.47,1.),bands*.53+.2);
-      vec3 color=chrome*(.19+diff)+vec3(.55,.86,1.)*pow(max(dot(reflect(-light1,n),view),0.),42.)*.95;
-      color+=vec3(.28,.55,1.)*pow(max(dot(reflect(-light2,n),view),0.),24.)*.55;
-      color+=mix(vec3(.12,.72,.94),vec3(.64,.3,.91),bands)*fresnel*.88;
-      float alpha=clamp(.44+diff*.45+fresnel*.48,0.,.94);
-      gl_FragColor=vec4(color,alpha);
-    }`;
-  const compile = (type, source) => {
-    const shader = gl.createShader(type); gl.shaderSource(shader, source); gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) { gl.deleteShader(shader); return null; }
-    return shader;
-  };
-  const vertex = compile(gl.VERTEX_SHADER, vertexSource), fragment = compile(gl.FRAGMENT_SHADER, fragmentSource);
-  if (!vertex || !fragment) { heroVisual.classList.add('webgl-fallback'); return; }
-  const program = gl.createProgram(); gl.attachShader(program, vertex); gl.attachShader(program, fragment); gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { heroVisual.classList.add('webgl-fallback'); return; }
-  gl.useProgram(program);
-  const buffer = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
-  const position = gl.getAttribLocation(program, 'position'); gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-  const resolution = gl.getUniformLocation(program, 'uResolution'), pointer = gl.getUniformLocation(program, 'uPointer'), time = gl.getUniformLocation(program, 'uTime'), scroll = gl.getUniformLocation(program, 'uScroll');
-  let width = 0, height = 0, pointerX = 0, pointerY = 0, scrollY = 0, frame = 0, lastDraw = 0, visible = true;
-  const resize = () => {
-    const bounds = canvas.getBoundingClientRect(), ratio = Math.min(window.devicePixelRatio || 1, 1.1);
-    width = Math.max(1, Math.round(bounds.width * ratio)); height = Math.max(1, Math.round(bounds.height * ratio));
-    canvas.width = width; canvas.height = height; gl.viewport(0, 0, width, height); gl.uniform2f(resolution, width, height);
-  };
-  const draw = now => {
-    frame = 0;
-    if (!visible || document.hidden) return;
-    if (!reducedMotion && now - lastDraw < 40) { frame = requestAnimationFrame(draw); return; }
-    lastDraw = now; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform2f(pointer, pointerX, pointerY); gl.uniform1f(time, reducedMotion ? 0 : now * .001); gl.uniform1f(scroll, reducedMotion ? 0 : scrollY);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    if (!reducedMotion) frame = requestAnimationFrame(draw);
-  };
-  heroVisual.classList.add('webgl-ready');
-  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-    visible = entries[0].isIntersecting;
-    if (visible && !frame) frame = requestAnimationFrame(draw);
-  }, { threshold: .01 }) : null;
-  observer?.observe(canvas);
-  if (finePointer && !reducedMotion) heroVisual.addEventListener('pointermove', event => {
-    const bounds = heroVisual.getBoundingClientRect(); pointerX = ((event.clientX - bounds.left) / bounds.width - .5) * 2; pointerY = ((event.clientY - bounds.top) / bounds.height - .5) * 2;
-  }, { passive: true });
-  window.addEventListener('scroll', () => { scrollY = Math.min(1, Math.max(0, window.scrollY / Math.max(1, heroVisual.offsetHeight))); }, { passive: true });
-  window.addEventListener('resize', resize, { passive: true });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !frame) frame = requestAnimationFrame(draw); });
-  canvas.addEventListener('webglcontextlost', () => heroVisual.classList.add('webgl-fallback'));
-  resize(); frame = requestAnimationFrame(draw);
-}
-if (finePointer && !reducedMotion) {
-  heroVisual.addEventListener('pointermove', event => {
-    const bounds = heroVisual.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    heroVisual.style.setProperty('--parallax-x', `${x * 9}px`);
-    heroVisual.style.setProperty('--parallax-y', `${y * 9}px`);
-    heroVisual.style.setProperty('--sculpture-tilt-x', `${x * 7}deg`);
-    heroVisual.style.setProperty('--sculpture-tilt-y', `${-y * 7}deg`);
-  });
-  heroVisual.addEventListener('pointerleave', () => {
-    heroVisual.style.setProperty('--parallax-x', '0px');
-    heroVisual.style.setProperty('--parallax-y', '0px');
-    heroVisual.style.setProperty('--sculpture-tilt-x', '0deg');
-    heroVisual.style.setProperty('--sculpture-tilt-y', '0deg');
-  });
-}
-
-function initAmbientField() {
-  const canvas = document.querySelector('.ambient-field');
-  const context = canvas?.getContext('2d', { alpha: true });
-  if (!canvas || !context || reducedMotion || !finePointer) return;
-  let width = 0, height = 0, frame = 0, lastPaint = 0, visible = true;
-  const particles = Array.from({ length: 32 }, () => ({ x: Math.random(), y: Math.random(), phase: Math.random() * Math.PI * 2, speed: .04 + Math.random() * .09, size: .45 + Math.random() * 1.3 }));
-  const resize = () => {
-    const bounds = canvas.getBoundingClientRect();
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.35);
-    width = bounds.width; height = bounds.height;
-    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-  };
-  const paint = time => {
-    frame = 0;
-    if (!visible || document.hidden) return;
-    if (time - lastPaint < 42) { frame = requestAnimationFrame(paint); return; }
-    lastPaint = time;
-    context.clearRect(0, 0, width, height);
-    const points = particles.map(particle => {
-      const drift = Math.sin(time * .00012 + particle.phase) * 9;
-      const x = particle.x * width + drift;
-      const y = ((particle.y * height - time * particle.speed * .12) % height + height) % height;
-      const alpha = .2 + (Math.sin(time * .001 + particle.phase) + 1) * .22;
-      context.beginPath(); context.arc(x, y, particle.size, 0, Math.PI * 2);
-      context.fillStyle = `rgba(166,224,255,${alpha})`; context.fill();
-      return { x, y };
-    });
-    for (let i = 0; i < points.length; i++) for (let j = i + 1; j < points.length; j++) {
-      const dx = points[i].x - points[j].x, dy = points[i].y - points[j].y;
-      const distance = Math.hypot(dx, dy);
-      if (distance < 78) {
-        context.beginPath(); context.moveTo(points[i].x, points[i].y); context.lineTo(points[j].x, points[j].y);
-        context.strokeStyle = `rgba(116,175,255,${(1 - distance / 78) * .09})`; context.lineWidth = .6; context.stroke();
-      }
-    }
-    frame = requestAnimationFrame(paint);
-  };
-  const observer = new IntersectionObserver(entries => {
-    visible = entries[0].isIntersecting;
-    if (visible && !frame) frame = requestAnimationFrame(paint);
-  });
-  observer.observe(canvas);
-  resize(); window.addEventListener('resize', resize, { passive: true });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !frame) frame = requestAnimationFrame(paint); });
-  frame = requestAnimationFrame(paint);
-}
-
-function initPointerDetails() {
-  if (!finePointer || reducedMotion) return;
-  const cursor = document.createElement('span');
-  cursor.className = 'cursor-orb'; cursor.setAttribute('aria-hidden', 'true'); document.body.append(cursor);
-  let cursorFrame = 0, pointerX = -20, pointerY = -20;
-  document.addEventListener('pointermove', event => {
-    pointerX = event.clientX; pointerY = event.clientY;
-    if (cursorFrame) return;
-    cursorFrame = requestAnimationFrame(() => {
-      cursor.style.left = `${pointerX}px`; cursor.style.top = `${pointerY}px`; cursorFrame = 0;
-    });
-  }, { passive: true });
-  document.addEventListener('pointerover', event => {
-    if (event.target.closest('a,button,[tabindex="0"]')) cursor.classList.add('is-active');
-  });
-  document.addEventListener('pointerout', event => {
-    if (event.target.closest('a,button,[tabindex="0"]')) cursor.classList.remove('is-active');
-  });
-  document.querySelectorAll('.project-card,.skill-group').forEach(card => {
-    card.addEventListener('pointermove', event => {
-      const bounds = card.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width;
-      const y = (event.clientY - bounds.top) / bounds.height;
-      card.style.setProperty('--pointer-x', `${x * 100}%`); card.style.setProperty('--pointer-y', `${y * 100}%`);
-      if (card.classList.contains('project-game')) return;
-      const tiltX = (0.5 - y) * 4, tiltY = (x - 0.5) * 4;
-      card.style.transform = `perspective(1100px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-2px)`;
-    });
-    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-  });
-  document.querySelectorAll('.magnetic').forEach(button => {
-    button.addEventListener('pointermove', event => {
-      const bounds = button.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - .5;
-      const y = (event.clientY - bounds.top) / bounds.height - .5;
-      button.style.setProperty('--mag-x', `${x * 5}px`); button.style.setProperty('--mag-y', `${y * 4}px`);
-    });
-    button.addEventListener('pointerleave', () => { button.style.setProperty('--mag-x', '0px'); button.style.setProperty('--mag-y', '0px'); });
-  });
-}
-initDigitalWorld(); initAmbientField(); initPointerDetails();
 
 document.querySelector('#copy-email').addEventListener('click', async event => {
   const button = event.currentTarget;
